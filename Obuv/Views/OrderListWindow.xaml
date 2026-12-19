@@ -43,7 +43,6 @@
                      PreviewMouseLeftButtonUp="OrdersListBoxPreviewMouseLeftButtonUp">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <!-- Макет: слева артикул, статус, адрес, дата заказа; справа дата доставки -->
                         <Border BorderBrush="Black" BorderThickness="2" Margin="0,0,0,10" Padding="6">
                             <Grid>
                                 <Grid.ColumnDefinitions>

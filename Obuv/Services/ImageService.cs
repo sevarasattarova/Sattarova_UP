@@ -84,7 +84,6 @@ public static class ImageService
             result = new TransformedBitmap(source, new ScaleTransform(scale, scale));
         }
 
-        // JPEG не поддерживает прозрачность — приводим к 24-битному формату
         result = new FormatConvertedBitmap(result, PixelFormats.Bgr24, null, 0);
 
         string folder = Path.Combine(BaseDirectory, AppConfig.ProductImagesFolder);

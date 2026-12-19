@@ -73,7 +73,6 @@ public partial class ProductEditWindow : Window
     {
         if (isNewProduct)
         {
-            // ID при добавлении не показывается: его назначает БД
             IdLabel.Visibility = Visibility.Collapsed;
             IdTextBox.Visibility = Visibility.Collapsed;
             PhotoImage.Source = ImageService.LoadPlaceholder();
@@ -81,7 +80,6 @@ public partial class ProductEditWindow : Window
             StockTextBox.Text = "0";
             DiscountTextBox.Text = "0";
 
-            // Размеры есть только у импортированных товаров, у нового товара их нет
             SizeRangeLabel.Visibility = Visibility.Collapsed;
             SizeRangeTextBox.Visibility = Visibility.Collapsed;
             SizesLabel.Visibility = Visibility.Collapsed;
@@ -144,7 +142,6 @@ public partial class ProductEditWindow : Window
 
         try
         {
-            // Проверяем, что файл действительно открывается как изображение; в папку он сохранится при сохранении товара
             PhotoImage.Source = ImageService.LoadFromFile(dialog.FileName);
             chosenImagePath = dialog.FileName;
         }
@@ -288,7 +285,6 @@ public partial class ProductEditWindow : Window
                 PhotoPath = editedProduct.PhotoPath
             };
 
-            // Новое изображение сохраняется в папку приложения (с уменьшением до 300×200)
             if (chosenImagePath != null)
             {
                 newImagePath = ImageService.SaveProductImage(chosenImagePath);
@@ -297,7 +293,6 @@ public partial class ProductEditWindow : Window
 
             Database.SaveProduct(product);
 
-            // При замене фото старый файл удаляется из папки
             if (newImagePath != null && !string.IsNullOrEmpty(editedProduct.PhotoPath))
             {
                 ImageService.DeleteProductImage(editedProduct.PhotoPath);
@@ -314,7 +309,6 @@ public partial class ProductEditWindow : Window
         }
         catch (Exception exception)
         {
-            // Если запись в БД не удалась, не оставляем в папке лишний файл изображения
             ImageService.DeleteProductImage(newImagePath);
             Dialogs.DatabaseError(exception);
         }

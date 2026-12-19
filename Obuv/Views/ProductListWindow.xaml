@@ -14,7 +14,6 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Заголовок: логотип слева, ФИО пользователя и выход справа -->
         <Border Grid.Row="0" Style="{StaticResource HeaderBar}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -35,7 +34,6 @@
             </Grid>
         </Border>
 
-        <!-- Панель поиска, сортировки, фильтрации (менеджер и администратор) -->
         <Border x:Name="ToolbarPanel" Grid.Row="1" Padding="12,8" BorderBrush="{StaticResource SecondaryBackgroundBrush}"
                 BorderThickness="0,0,0,2">
             <WrapPanel>
@@ -72,7 +70,6 @@
             </WrapPanel>
         </Border>
 
-        <!-- Список товаров -->
         <Grid Grid.Row="2">
             <ListBox x:Name="ProductsListBox" Margin="12" BorderThickness="0" Background="Transparent"
                      ItemContainerStyle="{StaticResource PlainListBoxItem}"
@@ -80,7 +77,6 @@
                      PreviewMouseLeftButtonUp="ProductsListBoxPreviewMouseLeftButtonUp">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <!-- Фон строки задаётся свойством RowBrush (скидка, остаток) -->
                         <Border BorderBrush="Black" BorderThickness="2" Background="{Binding RowBrush}"
                                 Margin="0,0,0,10" Padding="6">
                             <Grid>
@@ -103,7 +99,6 @@
                                         <TextBlock Text="{Binding DescriptionLine}" TextWrapping="Wrap" />
                                         <TextBlock Text="{Binding ManufacturerLine}" />
                                         <TextBlock Text="{Binding SupplierLine}" />
-                                        <!-- Есть скидка: старая цена красная и зачёркнута, рядом итоговая чёрная -->
                                         <StackPanel Orientation="Horizontal"
                                                     Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVisibility}}">
                                             <TextBlock Text="Цена: " />

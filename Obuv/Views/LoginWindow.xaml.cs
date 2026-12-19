@@ -17,11 +17,7 @@ public partial class LoginWindow : Window
         LoginTextBox.Focus();
     }
 
-    /// <summary>
-    /// Проверяет логин и пароль по БД и открывает список товаров.
-    /// </summary>
-    /// <param name="sender">Источник события.</param>
-    /// <param name="e">Данные события.</param>
+    
     private void LoginButtonClick(object sender, RoutedEventArgs e)
     {
         string login = LoginTextBox.Text.Trim();
@@ -56,11 +52,7 @@ public partial class LoginWindow : Window
         }
     }
 
-    /// <summary>
-    /// Открывает список товаров в роли гостя.
-    /// </summary>
-    /// <param name="sender">Источник события.</param>
-    /// <param name="e">Данные события.</param>
+    
     private void GuestButtonClick(object sender, RoutedEventArgs e)
     {
         Session.CurrentUser = null;
